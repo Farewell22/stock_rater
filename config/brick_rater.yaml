@@ -1,0 +1,57 @@
+# 砖型图评分配置
+brick:
+  n: 4            # HHV/LLV 窗口
+  m1: 4           # 空方线平滑周期
+  m2: 6           # 多方一阶平滑周期
+  m3: 6           # 多方二阶平滑周期
+  t: 4.0          # 多空差裁剪阈值
+  shift1: 90.0    # 空方线平移量
+  shift2: 100.0   # 坐标平移量
+  sma_w1: 1
+  sma_w2: 1
+  sma_w3: 1
+
+# 评分模式: aggressive | conservative
+mode: aggressive
+
+# 选股条件参数（保守模式）
+preselect:
+  daily_return_threshold: 0.20    # 今日涨幅 < 20%
+  brick_growth_ratio: 0.5         # 红柱 >= 0.5 × 绿柱绝对值
+  min_prior_green_bars: 1         # 至少 1 根连续绿柱
+
+# 知行线参数
+zxdq:
+  zxdq_ratio: 1.47                # close < zxdq × 1.47
+  zxdq_span: 10
+  require_zxdq_gt_zxdkx: true     # 快线在慢线上方
+  m1: 14
+  m2: 28
+  m3: 57
+  m4: 114
+
+# 周线参数
+weekly:
+  require_weekly_ma_bull: true    # 周线多头排列
+  ma_short: 5
+  ma_mid: 10
+  ma_long: 20
+
+# K线形态参数
+kline_pattern:
+  shadow_fail_threshold: 2.0      # 上影线/实体 >= 此值直接 FAIL
+  shadow_warn_threshold: 1.0      # 上影线/实体 >= 此值低分警告
+
+# 评分权重
+weights:
+  brick_growth: 0.35              # 红柱增长倍数权重
+  brick_height: 0.15              # 红柱高度权重
+  green_run: 0.12                 # 连续绿柱数权重
+  zxdq_position: 0.08             # 位置合理度
+  weekly_trend: 0.12              # 周线状态
+  kline_pattern: 0.18             # K线形态
+
+# 判定阈值
+thresholds:
+  pass: 75
+  watch: 60

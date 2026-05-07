@@ -1,0 +1,55 @@
+{
+  "generate_time": "2026-04-21 22:55",
+  "weights": {
+    "trend": 0.05,
+    "weekly_trend": 0.1,
+    "position": 0.1,
+    "volume": 0.1,
+    "abnormal": 0.1,
+    "n_type_pullback": 0.25,
+    "chart_perfection": 0.1,
+    "risk_reward": 0.2
+  },
+  "total": 1,
+  "summary": {
+    "pass": 0,
+    "watch": 0,
+    "fail": 1,
+    "b1": 0,
+    "b2": 0,
+    "other": 1
+  },
+  "results": [
+    {
+      "rank": 0,
+      "code": "603618",
+      "close": 21.62,
+      "change_pct": -2.61,
+      "vol_ratio": 0.87,
+      "position_pct": 61.8,
+      "scores": {
+        "trend": 39,
+        "weekly_trend": 90,
+        "position": 65,
+        "volume": 83,
+        "abnormal": 33,
+        "n_type_pullback": 64,
+        "chart_perfection": 45,
+        "risk_reward": 20,
+        "bonus": 0
+      },
+      "total": 53.5,
+      "grade": "D",
+      "verdict": "FAIL(总分不足)",
+      "signal_type": "其他",
+      "signal_name": "趋势疲弱",
+      "trend_class": "多头控盘",
+      "stop": 16.47,
+      "target": 25.86,
+      "risk_reward_ratio": 0.82,
+      "rr_tight": 0.0,
+      "rr_normal": 0.82,
+      "comment": "多头控盘，趋势弱，中位，量价健康，无建仓迹象，盈亏比0.82:1"
+    }
+  ]
+}

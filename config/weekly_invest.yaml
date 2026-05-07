@@ -1,0 +1,46 @@
+schedule:
+  enabled: true
+  hour: 21
+  minute: 0
+  day_of_week: mon-fri
+fetch:
+  start: '20240101'
+  end: today
+  workers: 8
+thresholds:
+  weekly_j: 0.0
+  daily_j: 0.0
+  use_percentile: false
+  percentile_threshold: 5.0
+bull_bear:
+  enabled: true
+  ma27_period: 27
+  ma47_period: 47
+  min_weeks: 50
+yellow_white:
+  enabled: true
+  zxdq_span: 10
+  zxdkx_m1: 14
+  zxdkx_m2: 28
+  zxdkx_m3: 57
+  zxdkx_m4: 114
+database:
+  path: ./data/weekly_invest.db
+notify:
+  channels:
+  - type: wecom
+    name: 周线定投监控
+    webhook_url: ''
+    enabled: false
+  - type: email
+    name: 定投监控邮件
+    email: ''
+    password: ''
+    to_emails: []
+    enabled: false
+    use_ssl: true
+    max_retries: 3
+    timeout: 10
+logging:
+  level: INFO
+  file: ./data/logs/weekly_invest.log

@@ -1,0 +1,21 @@
+schedule:
+  morning_analysis:
+    enabled: true
+    hour: 8
+    minute: 45
+    day_of_week: mon-fri
+  evening_analysis:
+    enabled: true
+    hour: 17
+    minute: 0
+    day_of_week: mon-fri
+analysis:
+  top_sectors_count: 10
+  top_stocks_count: 20
+  week_comparison: true
+  batch_b1_min_score: 80
+  monitor_min_score: 70
+  brick_min_score: 70
+  cloud_history_days: 7
+retention:
+  days: 180

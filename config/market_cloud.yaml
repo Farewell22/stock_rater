@@ -1,0 +1,34 @@
+sources:
+  a_stock:
+    url: https://dapanyuntu.com/
+    data_url: https://data.dapanyuntu.com/dpyt/getMapParamDataV2?param=mkt_idx.cur_chng_pct
+    history_url: https://data.dapanyuntu.com/dpyt/getHistoryRateByDate?tradeDate=
+    structure_url: https://citic.s3.cn-north-1.jdcloud-oss.com/recall/1304215665819131955/mapData.js?v=7
+    enabled: true
+  us_stock:
+    url: https://finviz.com/map.ashx
+    enabled: true
+schedule:
+  a_stock_midday:
+    enabled: true
+    hour: 11
+    minute: 35
+    day_of_week: mon-fri
+  a_stock_close:
+    enabled: true
+    hour: 15
+    minute: 0
+    day_of_week: mon-fri
+  us_stock:
+    enabled: true
+    hour: 8
+    minute: 30
+    day_of_week: mon-fri
+fetch:
+  timeout: 30
+  max_retries: 3
+  retry_delay: 10
+  user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+    like Gecko) Chrome/120.0.0.0 Safari/537.36
+retention:
+  days: 365

@@ -1,0 +1,50 @@
+schedule:
+  enabled: true
+  hour: 11
+  minute: 25
+  day_of_week: mon-fri
+  interval:
+    enabled: true
+    minutes: 5
+    time_ranges:
+    - - 09:30
+      - '11:30'
+    - - '13:00'
+      - '15:00'
+fetch:
+  start: '20250601'
+  end: today
+  workers: 8
+heavy_position:
+  profit_threshold_stable: 3.0
+  profit_threshold_volatile: 7.0
+wave_position:
+  zxdq_span: 10
+  zxdkx_m1: 14
+  zxdkx_m2: 28
+  zxdkx_m3: 57
+  zxdkx_m4: 114
+  confirm_bars: 2
+candlestick:
+  enabled: true
+database:
+  path: ./data/position_helper.db
+notify:
+  channels:
+  - type: wecom
+    name: 持仓助手
+    webhook_url: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=50fe02da-0a16-4a25-a6ea-11f751282cfb
+    enabled: true
+  - type: email
+    name: 持仓邮件
+    email: 1073516407@qq.com
+    password: tstazzaqlmnfbcdd
+    to_emails:
+    - alaska888@qq.com
+    enabled: true
+    use_ssl: true
+    max_retries: 3
+    timeout: 10
+logging:
+  level: DEBUG
+  file: ./data/logs/position_helper.log

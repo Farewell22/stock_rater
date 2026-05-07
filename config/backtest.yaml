@@ -1,0 +1,57 @@
+backtest:
+  start_date: '2025-10-01'
+  end_date: '2026-04-30'
+  initial_capital: 100000
+universe:
+  stocklist: ./pipeline/import.txt
+  codes:
+  - '688525'
+  - '300308'
+  - '300502'
+  - '002463'
+  - '600487'
+  - '688037'
+  - '601899'
+  - 000977
+  - '600346'
+  - '300750'
+  - '603986'
+  - '300274'
+  - '300567'
+  - '603659'
+  - '688008'
+  - '002475'
+  - 002916
+  - '688766'
+  - 003816
+  - '601318'
+  - '600803'
+  - '601939'
+  - '301308'
+  - '601398'
+  - '600900'
+portfolio:
+  max_positions: 5
+  position_size_pct: 0.2
+  commission_rate: 0.001
+  slippage_pct: 0.001
+exit:
+  stop_loss:
+    type: signal
+    fixed_pct: 0.08
+  take_profit:
+    type: signal
+    fixed_pct: 0.15
+  min_hold_days: 1
+  max_hold_days: 30
+strategy:
+  name: simple_b1
+  b1_min_total: 90
+  b1_signal_types:
+  - B1
+  - 超级B1
+  brick_min_total: 75
+  brick_mode: aggressive
+  top_n_brick: 2
+data_source:
+  source: tencent

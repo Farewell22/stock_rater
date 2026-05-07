@@ -1,0 +1,60 @@
+# ============================================================
+# stock_monitor.yaml — 长期股票池监控配置
+# ============================================================
+
+# 监控调度
+schedule:
+  enabled: true
+  hour: 14
+  minute: 30
+  day_of_week: "mon-fri"       # 工作日
+
+# K线获取配置 (传递给 fetch_kline)
+fetch:
+  start: "20251001"            # 历史数据起点
+  end: "today"
+  workers: 8
+
+# 触发阈值 — 满足条件时发送通知
+thresholds:
+  notify_on_signal:            # 触发通知的信号类型
+    - "B1"
+    - "B2"
+  min_total: 70                # 最低总分阈值
+  verdicts:                    # 通知的判定类型
+    - "PASS"
+    - "WATCH"
+
+# 数据库
+database:
+  path: "./data/stock_monitor.db"
+
+# 临时K线数据目录
+temp_dir: "./data/monitor_raw"
+
+# 通知渠道 (复用 Holding_teller notify 模式)
+notify:
+  channels:
+    - type: wecom
+      name: 股票池监控
+      webhook_url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=50fe02da-0a16-4a25-a6ea-11f751282cfb"           # 填入企业微信机器人 webhook_url
+      enabled: true
+    - type: wechat
+      name: 微信监控
+      webhook_url: ""           # 填入微信机器人 webhook_url
+      enabled: false
+    - type: email
+      name: B1监控邮件
+      email: 1073516407@qq.com
+      password: tstazzaqlmnfbcdd
+      to_emails:
+        - alaska888@qq.com
+      enabled: true 
+      use_ssl: true
+      max_retries: 3
+      timeout: 10
+
+# 日志
+logging:
+  level: INFO
+  file: "./data/logs/stock_monitor.log"

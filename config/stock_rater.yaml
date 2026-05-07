@@ -1,0 +1,35 @@
+weights:
+  trend: 0.05
+  weekly_trend: 0.1
+  position: 0.0
+  volume: 0.1
+  abnormal: 0.05
+  n_type_pullback: 0.3
+  chart_perfection: 0.25
+  risk_reward: 0.0
+  kdj: 0.15
+thresholds:
+  pass: 75
+  watch: 60
+force_fail:
+  volume_below: 30
+  abnormal_below: 25
+  descending_n_type: true
+weekly:
+  enabled: true
+  ma_periods:
+  - 5
+  - 10
+  - 20
+signal:
+  b2_min_change_pct: 4.0
+  b2_min_vol_ratio: 1.5
+  b1_max_vol_ratio: 0.8
+  b1_max_position: 65
+  abnormal_vol_threshold: 2.0
+n_type:
+  swing_window: 3
+  pullback_ideal_min: 10.0
+  pullback_ideal_max: 25.0
+  ground_vol_ratio: 0.5
+  ground_vol_period: 30
